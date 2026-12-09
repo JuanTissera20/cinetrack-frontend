@@ -20,6 +20,16 @@ export class AuthService {
       );
   }
 
+  register(userData: { username: string; email?: string; password: string }) {
+    return this.http.post<{ access: string; refresh: string }>(`${this.apiUrl}/register/`, userData)
+      .pipe(
+        tap(response => {
+          localStorage.setItem('access_token', response.access);
+          localStorage.setItem('refresh_token', response.refresh);
+        })
+      );
+  }
+
   logout() {
     localStorage.removeItem('access_token');
     localStorage.removeItem('refresh_token');
