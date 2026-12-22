@@ -113,7 +113,7 @@
 .btn-link {
   background: none;
   border: none;
-  color: #e50914;
+  color: var(--accent-primary);
   font-weight: 600;
   cursor: pointer;
   padding: 0;
