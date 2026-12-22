@@ -5,7 +5,8 @@
       <input
         type="text"
         name="query"
-        [(ngModel)]="query"
+        [ngModel]="query"
+        (ngModelChange)="query = $event; onQueryChange($event)"
         placeholder="Buscar películas o series para sumar a tu lista..."
         autocomplete="off"
       />
@@ -16,12 +17,17 @@
       }
     </div>
 
-    <select name="mediaType" [(ngModel)]="mediaType" class="type-select">
+    <select
+      name="mediaType"
+      [ngModel]="mediaType"
+      (ngModelChange)="mediaType = $event; onTypeChange()"
+      class="type-select"
+    >
       <option value="movie">Películas</option>
       <option value="tv">Series</option>
     </select>
 
-    <button type="submit" class="btn btn-primary" [disabled]="searching">
+    <button type="submit" class="btn btn-primary" [disabled]="searching && !isTrendingView">
       {{ searching && !isTrendingView ? 'Buscando...' : 'Buscar' }}
     </button>
   </form>
@@ -31,7 +37,11 @@
     <div class="results-container">
       <div class="results-header">
         <span class="results-title">
-          {{ isTrendingView ? '🔥 Tendencias de la semana en Argentina' : 'Resultados encontrados (' + results.length + ')' }}
+          @if (isTrendingView) {
+            🔥 Tendencias de la semana en Argentina
+          } @else {
+            Resultados para "{{ activeQuery }}" ({{ results.length }})
+          }
         </span>
 
         @if (!isTrendingView) {
@@ -88,8 +98,10 @@
       </div>
     </div>
   } @else if (searching) {
-    <div class="search-feedback">Cargando catálogo...</div>
-  } @else if (query && !searching) {
-    <div class="search-feedback">No se encontraron resultados para "{{ query }}".</div>
+    <div class="search-feedback">
+      {{ isTrendingView ? 'Cargando tendencias...' : 'Buscando "' + activeQuery + '"...' }}
+    </div>
+  } @else if (!isTrendingView && activeQuery) {
+    <div class="search-feedback">No se encontraron resultados para "{{ activeQuery }}".</div>
   }
 </section>
