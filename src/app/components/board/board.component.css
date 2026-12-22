@@ -15,9 +15,11 @@
 }
 
 .navbar-inner {
+  width: 100%;
   max-width: 1440px;
   margin: 0 auto;
   padding: 0.85rem 1.5rem;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -39,7 +41,8 @@
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  background: linear-gradient(135deg, #f8fafc 30%, var(--accent-primary) 100%);
+  color: #f8fafc;
+  background: linear-gradient(135deg, #f8fafc 30%, var(--accent-primary, #f59e0b) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -118,6 +121,7 @@
   max-width: 1440px;
   margin: 0 auto;
   padding: 1.5rem;
+  box-sizing: border-box;
   flex: 1;
 }
 
@@ -651,7 +655,7 @@
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  animation: fadeIn 1.0s ease;
+  animation: fadeIn 0.2s ease;
 }
 
 .modal-dialog {
@@ -943,7 +947,7 @@
 
 .guest-banner p {
   max-width: 520px;
-  opacity: 0.8;
+  color: var(--text-secondary, #94a3b8);
   margin-bottom: 0.5rem;
 }
 

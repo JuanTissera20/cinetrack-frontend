@@ -1,8 +1,7 @@
 .search-section {
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto 2rem;
-  padding: 0 1.25rem;
+  margin: 0 0 2rem;
+  padding: 0;
   box-sizing: border-box;
 }
 
@@ -195,7 +194,6 @@
   line-height: 1.3;
   min-height: 2.38rem;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
