@@ -122,7 +122,11 @@
     </div>
 
     <div class="intro-actions">
-      <a routerLink="/login-modal-box" class="btn-intro-primary">Iniciar sesión / Crear cuenta</a>
+      @if (!isLoggedIn) {
+        <button type="button" class="btn-intro-primary" (click)="openLogin()">
+          Iniciar Sesion / Crear Cuenta
+        </button>
+      }
       <button type="button" class="btn-intro-ghost" (click)="dismissIntro()">
         Empezar a explorar
       </button>

@@ -45,6 +45,10 @@ export class BoardComponent implements OnInit {
     }
   }
 
+  openLogin(): void{
+    this.authService.openLoginModal();
+  }
+
   get isLoggedIn(): boolean {
     return this.authService.isLoggedIn();
   }

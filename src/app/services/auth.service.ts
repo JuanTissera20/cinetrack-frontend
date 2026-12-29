@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { tap } from 'rxjs/operators';
 import { environment } from '../../enviroments/enviroment';
@@ -9,6 +9,15 @@ import { environment } from '../../enviroments/enviroment';
 export class AuthService {
   private http = inject(HttpClient);
   private apiUrl = environment.apiUrl;
+
+  showLoginModal = signal(false);
+  openLoginModal(): void {
+    this.showLoginModal.set(true);
+  }
+
+  closeLoginModal():void {
+    this.showLoginModal.set(false);
+  }
 
   login(credentials: { username: string; password: string }) {
     return this.http.post<{ access: string; refresh: string }>(`${this.apiUrl}/token/`, credentials)
