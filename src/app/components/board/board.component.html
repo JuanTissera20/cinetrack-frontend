@@ -130,6 +130,11 @@
     </div>
   </section>
 }
+@if (!showIntro) {
+  <button type="button" class="btn-show-intro" (click)="toggleIntro()">
+    ¿Cómo funciona CineTrack?
+  </button>
+}
 
   <main class="main-container">
     <!-- ==================== VISTA 1: BUSCADOR + TABLERO ==================== -->

@@ -48,7 +48,23 @@
   -webkit-text-fill-color: transparent;
 }
 
-/* Introduccion de pagina e Info */
+/* ===============Introduccion de pagina e Info================ */
+.btn-show-intro {
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  color: var(--text-muted, #cbd5e1);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-show-intro:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
 
 .intro-banner {
   position: relative;
