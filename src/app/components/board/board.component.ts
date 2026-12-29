@@ -10,9 +10,15 @@ import { LoginComponent } from '../login/login.component';
 @Component({
   selector: 'app-board',
   standalone: true,
-  imports: [CommonModule, NgClass, FormsModule, SearchComponent, LoginComponent],
+  imports: [
+    CommonModule,
+    NgClass,
+    FormsModule,
+    SearchComponent,
+    LoginComponent,
+  ],
   templateUrl: './board.component.html',
-  styleUrl: './board.component.css'
+  styleUrl: './board.component.css',
 })
 export class BoardComponent implements OnInit {
   private mediaService = inject(MediaService);
@@ -37,20 +43,20 @@ export class BoardComponent implements OnInit {
   ngOnInit(): void {
     // Si tiene sesión iniciada, cargamos su biblioteca.
     // Si es invitado, no hace nada y solo se muestra <app-search> en el HTML.
-    
+
     this.showIntro = localStorage.getItem('cinetrack_hide_intro') !== 'true';
-    
+
     if (this.authService.isLoggedIn()) {
       this.loadLibrary();
     }
   }
 
-  goHome():void{
+  goHome(): void {
     this.activeTab = 'board';
-    window.scrollTo({top:0, behavior: 'smooth'});
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  openLogin(): void{
+  openLogin(): void {
     this.authService.openLoginModal();
   }
 
@@ -82,103 +88,118 @@ export class BoardComponent implements OnInit {
         if (err.status === 401) {
           this.logout();
         }
-      }
+      },
     });
   }
 
   mostrarLoginModal = false;
-loginError = '';
-isSubmitting = false;
+  loginError = '';
+  isSubmitting = false;
 
-loginData = {
-  username: '',
-  password: ''
-};
+  loginData = {
+    username: '',
+    password: '',
+  };
 
-get username(): string {
-  return this.authService.currentUsername() ?? '';
-}
-
-abrirModalLogin(): void {
-  this.loginError = '';
-  this.mostrarLoginModal = true;
-}
-
-cerrarModalLogin(): void {
-  this.loginError = '';
-  this.mostrarLoginModal = false;
-}
-
-iniciarSesion(): void {
-  if (!this.loginData.username.trim() || !this.loginData.password) {
-    this.loginError = 'Completá tu usuario y contraseña.';
-    return;
+  get username(): string {
+    return this.authService.currentUsername() ?? '';
   }
 
-  this.isSubmitting = true;
-  this.loginError = '';
+  abrirModalLogin(): void {
+    this.loginError = '';
+    this.mostrarLoginModal = true;
+  }
 
-  this.authService.login({
-    username: this.loginData.username.trim(),
-    password: this.loginData.password
-  }).subscribe({
-    next: () => {
-      this.isSubmitting = false;
-      this.loginData = { username: '', password: '' };
-      this.mostrarLoginModal = false;
-      this.loadLibrary();
-    },
-    error: (err) => {
-      this.isSubmitting = false;
-      this.loginError = err.status === 401
-        ? 'Usuario o contraseña incorrectos.'
-        : 'No se pudo iniciar sesión. Intentá de nuevo.';
+  cerrarModalLogin(): void {
+    this.loginError = '';
+    this.mostrarLoginModal = false;
+  }
+
+  iniciarSesion(): void {
+    if (!this.loginData.username.trim() || !this.loginData.password) {
+      this.loginError = 'Completá tu usuario y contraseña.';
+      return;
     }
-  });
-}
 
-cerrarSesion(): void {
-  this.authService.logout();
-  // Si querés limpiar el tablero al salir, vaciá acá tu array de biblioteca
-}
+    this.isSubmitting = true;
+    this.loginError = '';
+
+    this.authService
+      .login({
+        username: this.loginData.username.trim(),
+        password: this.loginData.password,
+      })
+      .subscribe({
+        next: () => {
+          this.isSubmitting = false;
+          this.loginData = { username: '', password: '' };
+          this.mostrarLoginModal = false;
+          this.loadLibrary();
+        },
+        error: (err) => {
+          this.isSubmitting = false;
+          this.loginError =
+            err.status === 401
+              ? 'Usuario o contraseña incorrectos.'
+              : 'No se pudo iniciar sesión. Intentá de nuevo.';
+        },
+      });
+  }
+
+  cerrarSesion(): void {
+    this.authService.logout();
+    // Si querés limpiar el tablero al salir, vaciá acá tu array de biblioteca
+  }
 
   // Filtrado por columna y tipo (Película / Serie / Todos)
   getItemsByStatus(status: string): any[] {
-    return this.library.filter(item => {
+    return this.library.filter((item) => {
       const matchesStatus = item.status === status;
-      const matchesType = this.typeFilter === 'all' || item.media_item.media_type === this.typeFilter;
+      const matchesType =
+        this.typeFilter === 'all' ||
+        item.media_item.media_type === this.typeFilter;
       return matchesStatus && matchesType;
     });
   }
 
   // Cambiar estado (pending -> watching -> finished)
   changeStatus(item: any, newStatus: string): void {
-    this.mediaService.updateLibraryItem(item.id, { status: newStatus }).subscribe({
-      next: (updated) => {
-        item.status = updated.status;
-      }
-    });
+    this.mediaService
+      .updateLibraryItem(item.id, { status: newStatus })
+      .subscribe({
+        next: (updated) => {
+          item.status = updated.status;
+        },
+      });
   }
 
   // Cambiar prioridad (low, medium, high)
   changePriority(item: any, newPriority: string): void {
-    this.mediaService.updateLibraryItem(item.id, { priority: newPriority }).subscribe({
-      next: (updated) => {
-        item.priority = updated.priority;
-      }
-    });
+    this.mediaService
+      .updateLibraryItem(item.id, { priority: newPriority })
+      .subscribe({
+        next: (updated) => {
+          item.priority = updated.priority;
+        },
+      });
   }
 
   // Incrementar/decrementar episodio o temporada en series
-  updateProgress(item: any, field: 'current_season' | 'current_episode', delta: number): void {
+  updateProgress(
+    item: any,
+    field: 'current_season' | 'current_episode',
+    delta: number,
+  ): void {
     const currentValue = item[field] || 1;
     const nextValue = Math.max(1, currentValue + delta);
 
-    this.mediaService.updateLibraryItem(item.id, { [field]: nextValue }).subscribe({
-      next: (updated) => {
-        item[field] = updated[field];
-      }
-    });
+    this.mediaService
+      .updateLibraryItem(item.id, { [field]: nextValue })
+      .subscribe({
+        next: (updated) => {
+          item[field] = updated[field];
+        },
+      });
   }
 
   // Eliminar del backlog
@@ -189,11 +210,11 @@ cerrarSesion(): void {
 
     this.mediaService.removeFromLibrary(id).subscribe({
       next: () => {
-        this.library = this.library.filter(item => item.id !== id);
+        this.library = this.library.filter((item) => item.id !== id);
         if (this.selectedItem?.id === id) {
           this.closeModal();
         }
-      }
+      },
     });
   }
 
@@ -218,7 +239,7 @@ cerrarSesion(): void {
       },
       error: () => {
         this.loadingDetail = false;
-      }
+      },
     });
   }
 
@@ -226,26 +247,31 @@ cerrarSesion(): void {
     if (!this.selectedItem) return;
     this.savingReview = true;
 
-    const ratingVal = this.editRating === null || this.editRating === 0 ? null : Number(this.editRating);
+    const ratingVal =
+      this.editRating === null || this.editRating === 0
+        ? null
+        : Number(this.editRating);
 
     const payload = {
       review: this.editNotes,
       personal_rating: ratingVal,
-      is_favorite: this.editFavorite
+      is_favorite: this.editFavorite,
     };
 
-    this.mediaService.updateLibraryItem(this.selectedItem.id, payload).subscribe({
-      next: (updated) => {
-        this.selectedItem.review = updated.review;
-        this.selectedItem.personal_rating = updated.personal_rating;
-        this.selectedItem.is_favorite = updated.is_favorite;
-        this.savingReview = false;
-        this.closeModal();
-      },
-      error: () => {
-        this.savingReview = false;
-      }
-    });
+    this.mediaService
+      .updateLibraryItem(this.selectedItem.id, payload)
+      .subscribe({
+        next: (updated) => {
+          this.selectedItem.review = updated.review;
+          this.selectedItem.personal_rating = updated.personal_rating;
+          this.selectedItem.is_favorite = updated.is_favorite;
+          this.savingReview = false;
+          this.closeModal();
+        },
+        error: () => {
+          this.savingReview = false;
+        },
+      });
   }
 
   closeModal(): void {
@@ -265,19 +291,25 @@ cerrarSesion(): void {
   }
 
   get completedMovies(): number {
-    return this.library.filter(i => i.status === 'finished' && i.media_item.media_type === 'movie').length;
+    return this.library.filter(
+      (i) => i.status === 'finished' && i.media_item.media_type === 'movie',
+    ).length;
   }
 
   get completedSeries(): number {
-    return this.library.filter(i => i.status === 'finished' && i.media_item.media_type === 'tv').length;
+    return this.library.filter(
+      (i) => i.status === 'finished' && i.media_item.media_type === 'tv',
+    ).length;
   }
 
   get favoriteItems(): any[] {
-    return this.library.filter(i => i.is_favorite);
+    return this.library.filter((i) => i.is_favorite);
   }
 
   get averageRating(): string {
-    const rated = this.library.filter(i => i.personal_rating !== null && i.personal_rating > 0);
+    const rated = this.library.filter(
+      (i) => i.personal_rating !== null && i.personal_rating > 0,
+    );
     if (rated.length === 0) return '—';
     const sum = rated.reduce((acc, curr) => acc + curr.personal_rating, 0);
     return (sum / rated.length).toFixed(1);
@@ -285,7 +317,11 @@ cerrarSesion(): void {
 
   get totalEpisodesWatched(): number {
     return this.library
-      .filter(i => i.media_item.media_type === 'tv' && (i.status === 'watching' || i.status === 'finished'))
+      .filter(
+        (i) =>
+          i.media_item.media_type === 'tv' &&
+          (i.status === 'watching' || i.status === 'finished'),
+      )
       .reduce((acc, curr) => acc + (curr.current_episode || 1), 0);
   }
 
@@ -297,7 +333,7 @@ cerrarSesion(): void {
 
   get topRatedItems(): any[] {
     return [...this.library]
-      .filter(i => i.personal_rating !== null && i.personal_rating > 0)
+      .filter((i) => i.personal_rating !== null && i.personal_rating > 0)
       .sort((a, b) => b.personal_rating - a.personal_rating)
       .slice(0, 5);
   }

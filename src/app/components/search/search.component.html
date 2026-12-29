@@ -11,7 +11,12 @@
         autocomplete="off"
       />
       @if (query) {
-        <button type="button" class="clear-btn" (click)="clearSearch()" title="Limpiar búsqueda">
+        <button
+          type="button"
+          class="clear-btn"
+          (click)="clearSearch()"
+          title="Limpiar búsqueda"
+        >
           ✕
         </button>
       }
@@ -27,8 +32,12 @@
       <option value="tv">Series</option>
     </select>
 
-    <button type="submit" class="btn btn-primary" [disabled]="searching && !isTrendingView">
-      {{ searching && !isTrendingView ? 'Buscando...' : 'Buscar' }}
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="searching && !isTrendingView"
+    >
+      {{ searching && !isTrendingView ? "Buscando..." : "Buscar" }}
     </button>
   </form>
 
@@ -45,35 +54,51 @@
         </span>
 
         @if (!isTrendingView) {
-          <button type="button" class="btn btn-ghost btn-sm" (click)="clearSearch()">
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm"
+            (click)="clearSearch()"
+          >
             Ver tendencias
           </button>
         }
       </div>
 
       <div class="results-grid">
-        @for (item of results; track (item.tmdb_id ?? item.id)) {
+        @for (item of results; track item.tmdb_id ?? item.id) {
           @let itemId = item.tmdb_id ?? item.id;
           @let itemType = item.media_type || mediaType;
 
           <article class="result-card">
             <div class="result-poster">
               <img
-                [src]="item.poster_path ? 'https://image.tmdb.org/t/p/w300' + item.poster_path : 'https://via.placeholder.com/200x300?text=Sin+Poster'"
+                [src]="
+                  item.poster_path
+                    ? 'https://image.tmdb.org/t/p/w300' + item.poster_path
+                    : 'https://via.placeholder.com/200x300?text=Sin+Poster'
+                "
                 [alt]="item.title || item.name"
               />
               <span class="result-badge" [class.is-tv]="itemType === 'tv'">
-                {{ itemType === 'movie' ? 'Película' : 'Serie' }}
+                {{ itemType === "movie" ? "Película" : "Serie" }}
               </span>
               @if (item.vote_average) {
-                <span class="result-rating">⭐ {{ item.vote_average | number:'1.1-1' }}</span>
+                <span class="result-rating"
+                  >⭐ {{ item.vote_average | number: "1.1-1" }}</span
+                >
               }
             </div>
 
             <div class="result-body">
-              <h4 [title]="item.title || item.name">{{ item.title || item.name }}</h4>
+              <h4 [title]="item.title || item.name">
+                {{ item.title || item.name }}
+              </h4>
               <span class="result-year">
-                {{ (item.release_date || item.first_air_date) ? (item.release_date || item.first_air_date).slice(0, 4) : 'Sin fecha' }}
+                {{
+                  item.release_date || item.first_air_date
+                    ? (item.release_date || item.first_air_date).slice(0, 4)
+                    : "Sin fecha"
+                }}
               </span>
 
               <button
@@ -99,9 +124,15 @@
     </div>
   } @else if (searching) {
     <div class="search-feedback">
-      {{ isTrendingView ? 'Cargando tendencias...' : 'Buscando "' + activeQuery + '"...' }}
+      {{
+        isTrendingView
+          ? "Cargando tendencias..."
+          : 'Buscando "' + activeQuery + '"...'
+      }}
     </div>
   } @else if (!isTrendingView && activeQuery) {
-    <div class="search-feedback">No se encontraron resultados para "{{ activeQuery }}".</div>
+    <div class="search-feedback">
+      No se encontraron resultados para "{{ activeQuery }}".
+    </div>
   }
 </section>

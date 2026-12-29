@@ -11,7 +11,7 @@ import { MediaService } from '../../services/media.service';
   standalone: true,
   imports: [FormsModule, DecimalPipe],
   templateUrl: './search.component.html',
-  styleUrl: './search.component.css'
+  styleUrl: './search.component.css',
 })
 export class SearchComponent implements OnInit, OnDestroy {
   private mediaService = inject(MediaService);
@@ -68,14 +68,14 @@ export class SearchComponent implements OnInit, OnDestroy {
 
     this.activeRequestSub = this.mediaService.getTrending().subscribe({
       next: (res: any) => {
-        this.results = Array.isArray(res) ? res : (res.results || []);
+        this.results = Array.isArray(res) ? res : res.results || [];
         this.loading = false;
         this.searching = false;
       },
       error: () => {
         this.loading = false;
         this.searching = false;
-      }
+      },
     });
   }
 
@@ -105,18 +105,20 @@ export class SearchComponent implements OnInit, OnDestroy {
     this.searching = true;
     this.isTrendingView = false;
 
-    this.activeRequestSub = this.mediaService.searchTmdb(trimmed, this.mediaType).subscribe({
-      next: (res: any) => {
-        this.results = Array.isArray(res) ? res : (res.results || []);
-        this.loading = false;
-        this.searching = false;
-      },
-      error: () => {
-        this.lastExecutedKey = '';
-        this.loading = false;
-        this.searching = false;
-      }
-    });
+    this.activeRequestSub = this.mediaService
+      .searchTmdb(trimmed, this.mediaType)
+      .subscribe({
+        next: (res: any) => {
+          this.results = Array.isArray(res) ? res : res.results || [];
+          this.loading = false;
+          this.searching = false;
+        },
+        error: () => {
+          this.lastExecutedKey = '';
+          this.loading = false;
+          this.searching = false;
+        },
+      });
   }
 
   clearSearch(): void {
@@ -144,7 +146,7 @@ export class SearchComponent implements OnInit, OnDestroy {
       overview: item.overview || '',
       vote_average: item.vote_average || 0,
       status: status,
-      priority: 'medium'
+      priority: 'medium',
     };
 
     this.mediaService.addToLibrary(payload).subscribe({
@@ -155,7 +157,7 @@ export class SearchComponent implements OnInit, OnDestroy {
       },
       error: () => {
         this.addingIds.delete(itemId);
-      }
+      },
     });
   }
 }

@@ -4,7 +4,7 @@ import { tap } from 'rxjs/operators';
 import { environment } from '../../enviroments/enviroment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AuthService {
   private http = inject(HttpClient);
@@ -23,28 +23,36 @@ export class AuthService {
   }
 
   login(credentials: { username: string; password: string }) {
-    return this.http.post<{ access: string; refresh: string }>(`${this.apiUrl}/token/`, credentials)
+    return this.http
+      .post<{
+        access: string;
+        refresh: string;
+      }>(`${this.apiUrl}/token/`, credentials)
       .pipe(
-        tap(response => {
+        tap((response) => {
           localStorage.setItem('access_token', response.access);
           localStorage.setItem('refresh_token', response.refresh);
           localStorage.setItem('username', credentials.username);
           this.currentUsername.set(credentials.username);
           this.loggedIn.set(true);
-        })
+        }),
       );
   }
 
   register(userData: { username: string; email?: string; password: string }) {
-    return this.http.post<{ access: string; refresh: string }>(`${this.apiUrl}/register/`, userData)
+    return this.http
+      .post<{
+        access: string;
+        refresh: string;
+      }>(`${this.apiUrl}/register/`, userData)
       .pipe(
-        tap(response => {
+        tap((response) => {
           localStorage.setItem('access_token', response.access);
           localStorage.setItem('refresh_token', response.refresh);
           localStorage.setItem('username', userData.username);
           this.currentUsername.set(userData.username);
           this.loggedIn.set(true);
-        })
+        }),
       );
   }
 

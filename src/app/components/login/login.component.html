@@ -3,7 +3,13 @@
     <div class="login-header">
       <span class="logo-icon">🎬</span>
       <h1>CineTrack</h1>
-      <p>{{ isRegisterMode ? 'Creá tu cuenta para armar tu agenda' : 'Tu agenda personal de películas y series' }}</p>
+      <p>
+        {{
+          isRegisterMode
+            ? "Creá tu cuenta para armar tu agenda"
+            : "Tu agenda personal de películas y series"
+        }}
+      </p>
     </div>
 
     @if (errorMessage) {
@@ -61,20 +67,31 @@
           />
         </div>
       }
-      
-      <button type="submit" class="btn btn-primary btn-full" [disabled]="loading">
+
+      <button
+        type="submit"
+        class="btn btn-primary btn-full"
+        [disabled]="loading"
+      >
         @if (isRegisterMode) {
-          {{ loading ? 'Creando cuenta...' : 'Crear cuenta' }}
+          {{ loading ? "Creando cuenta..." : "Crear cuenta" }}
         } @else {
-          {{ loading ? 'Ingresando...' : 'Iniciar sesión' }}
+          {{ loading ? "Ingresando..." : "Iniciar sesión" }}
         }
       </button>
     </form>
 
     <div class="auth-switch">
-      <span>{{ isRegisterMode ? '¿Ya tenés una cuenta?' : '¿No tenés cuenta todavía?' }}</span>
-      <button type="button" class="btn-link" (click)="toggleMode()" [disabled]="loading">
-        {{ isRegisterMode ? 'Iniciá sesión' : 'Crear cuenta' }}
+      <span>{{
+        isRegisterMode ? "¿Ya tenés una cuenta?" : "¿No tenés cuenta todavía?"
+      }}</span>
+      <button
+        type="button"
+        class="btn-link"
+        (click)="toggleMode()"
+        [disabled]="loading"
+      >
+        {{ isRegisterMode ? "Iniciá sesión" : "Crear cuenta" }}
       </button>
     </div>
   </div>

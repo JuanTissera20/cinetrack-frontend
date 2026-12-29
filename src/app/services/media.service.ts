@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../enviroments/enviroment.development';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class MediaService {
   private http = inject(HttpClient);
@@ -12,12 +12,16 @@ export class MediaService {
 
   // 1. Buscar películas o series en TMDb a través de Django
   searchTmdb(query: string, type: 'movie' | 'tv' = 'movie') {
-    return this.http.get<any>(`${this.apiUrl}/search/?q=${encodeURIComponent(query)}&type=${type}`);
+    return this.http.get<any>(
+      `${this.apiUrl}/search/?q=${encodeURIComponent(query)}&type=${type}`,
+    );
   }
 
   // 2. Obtener detalles y plataformas de streaming (AR por defecto)
   getDetails(type: 'movie' | 'tv', tmdbId: number, region: string = 'AR') {
-    return this.http.get<any>(`${this.apiUrl}/detail/${type}/${tmdbId}/?region=${region}`);
+    return this.http.get<any>(
+      `${this.apiUrl}/detail/${type}/${tmdbId}/?region=${region}`,
+    );
   }
 
   // 3. Traer tu backlog personal desde MySQL
@@ -41,6 +45,6 @@ export class MediaService {
   }
 
   getTrending(): Observable<any> {
-  return this.http.get<any>(`${this.apiUrl}/trending/`);
-}
+    return this.http.get<any>(`${this.apiUrl}/trending/`);
+  }
 }

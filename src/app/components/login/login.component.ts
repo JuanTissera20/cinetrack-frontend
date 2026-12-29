@@ -7,7 +7,7 @@ import { AuthService } from '../../services/auth.service';
   selector: 'app-login',
   imports: [FormsModule],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.css'
+  styleUrl: './login.component.css',
 })
 export class LoginComponent {
   private authService = inject(AuthService);
@@ -43,16 +43,18 @@ export class LoginComponent {
     this.loading = true;
     this.errorMessage = '';
 
-    this.authService.login({ username: this.username.trim(), password: this.password }).subscribe({
-      next: () => {
-        this.loading = false;
-        this.handleSuccess();
-      },
-      error: () => {
-        this.loading = false;
-        this.errorMessage = 'Usuario o contraseña incorrectos.';
-      }
-    });
+    this.authService
+      .login({ username: this.username.trim(), password: this.password })
+      .subscribe({
+        next: () => {
+          this.loading = false;
+          this.handleSuccess();
+        },
+        error: () => {
+          this.loading = false;
+          this.errorMessage = 'Usuario o contraseña incorrectos.';
+        },
+      });
   }
 
   onRegister(): void {
@@ -71,24 +73,26 @@ export class LoginComponent {
     this.loading = true;
     this.errorMessage = '';
 
-    this.authService.register({
-      username: this.username.trim(),
-      email: this.email.trim(),
-      password: this.password
-    }).subscribe({
-      next: () => {
-        this.loading = false;
-        this.handleSuccess();
-      },
-      error: (err) => {
-        this.loading = false;
-        this.errorMessage =
-          err.error?.username?.[0] ||
-          err.error?.email?.[0] ||
-          err.error?.password?.[0] ||
-          'No se pudo crear la cuenta. Probá con otro usuario.';
-      }
-    });
+    this.authService
+      .register({
+        username: this.username.trim(),
+        email: this.email.trim(),
+        password: this.password,
+      })
+      .subscribe({
+        next: () => {
+          this.loading = false;
+          this.handleSuccess();
+        },
+        error: (err) => {
+          this.loading = false;
+          this.errorMessage =
+            err.error?.username?.[0] ||
+            err.error?.email?.[0] ||
+            err.error?.password?.[0] ||
+            'No se pudo crear la cuenta. Probá con otro usuario.';
+        },
+      });
   }
 
   private handleSuccess(): void {

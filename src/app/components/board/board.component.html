@@ -2,8 +2,12 @@
   <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
   <header class="navbar">
     <div class="navbar-inner">
-      <div class="brand" (click)="goHome()" style="cursor: pointer;">
-        <img class="brand-logo" src="/imgs/Cinetrackico.png" alt="Logo de Cinetrack">
+      <div class="brand" (click)="goHome()" style="cursor: pointer">
+        <img
+          class="brand-logo"
+          src="/imgs/Cinetrackico.png"
+          alt="Logo de Cinetrack"
+        />
         <span class="brand-title">CineTrack</span>
       </div>
 
@@ -32,7 +36,7 @@
       <!-- Filtros por tipo + Iniciar/Cerrar sesión -->
       <div class="nav-actions">
         @if (authService.isLoggedIn()) {
-          @if (activeTab === 'board') {
+          @if (activeTab === "board") {
             <div class="filter-pills">
               <button
                 type="button"
@@ -65,7 +69,11 @@
             Salir
           </button>
         } @else {
-          <button type="button" class="btn btn-primary btn-sm" (click)="openLoginModal()">
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            (click)="openLoginModal()"
+          >
             Iniciar Sesión
           </button>
         }
@@ -74,74 +82,82 @@
   </header>
 
   @if (showIntro) {
-  <section class="intro-banner" aria-label="Acerca de CineTrack">
-    <button
-      type="button"
-      class="intro-close"
-      (click)="dismissIntro()"
-      aria-label="Ocultar introducción">
-      ✕
-    </button>
-
-    <div class="intro-header">
-      <span class="intro-badge">Tu tracker personal de cine y series</span>
-      <h1>Descubrí, organizá y seguí todo lo que mirás con CineTrack</h1>
-      <p>
-        Explorá los estrenos y tendencias de la semana sin registrarte. Cuando quieras
-        guardar tu propia lista, iniciá sesión y administrá tus títulos desde un solo lugar.
-      </p>
-    </div>
-
-    <div class="intro-steps">
-      <article class="intro-step">
-        <span class="step-number">01</span>
-        <h3>Explorá y filtrá</h3>
-        <p>
-          Revisá las tendencias semanales o buscá cualquier película o serie. En el detalle
-          vas a ver sinopsis, puntuación y en qué plataformas está disponible en Argentina.
-        </p>
-      </article>
-
-      <article class="intro-step">
-        <span class="step-number">02</span>
-        <h3>Organizá tu tablero</h3>
-        <p>
-          Mové títulos entre <strong>Pendientes</strong>, <strong>Viendo ahora</strong>
-          (llevando la cuenta exacta de temporada y episodio) y <strong>Completadas</strong>.
-        </p>
-      </article>
-
-      <article class="intro-step">
-        <span class="step-number">03</span>
-        <h3>Seguí tu avance</h3>
-        <p>
-          Consultá tus métricas en la sección de estadísticas y mantené tu catálogo
-          sincronizado con tu cuenta desde cualquier dispositivo.
-        </p>
-      </article>
-    </div>
-
-    <div class="intro-actions">
-      @if (!isLoggedIn) {
-        <button type="button" class="btn-intro-primary" (click)="openLoginModal()">
-          Iniciar Sesion / Crear Cuenta
-        </button>
-      }
-      <button type="button" class="btn-intro-ghost" (click)="dismissIntro()">
-        Empezar a explorar
+    <section class="intro-banner" aria-label="Acerca de CineTrack">
+      <button
+        type="button"
+        class="intro-close"
+        (click)="dismissIntro()"
+        aria-label="Ocultar introducción"
+      >
+        ✕
       </button>
-    </div>
-  </section>
-}
-@if (!showIntro) {
-  <button type="button" class="btn-show-intro" (click)="toggleIntro()">
-    ¿Cómo funciona CineTrack?
-  </button>
-}
+
+      <div class="intro-header">
+        <span class="intro-badge">Tu tracker personal de cine y series</span>
+        <h1>Descubrí, organizá y seguí todo lo que mirás con CineTrack</h1>
+        <p>
+          Explorá los estrenos y tendencias de la semana sin registrarte. Cuando
+          quieras guardar tu propia lista, iniciá sesión y administrá tus
+          títulos desde un solo lugar.
+        </p>
+      </div>
+
+      <div class="intro-steps">
+        <article class="intro-step">
+          <span class="step-number">01</span>
+          <h3>Explorá y filtrá</h3>
+          <p>
+            Revisá las tendencias semanales o buscá cualquier película o serie.
+            En el detalle vas a ver sinopsis, puntuación y en qué plataformas
+            está disponible en Argentina.
+          </p>
+        </article>
+
+        <article class="intro-step">
+          <span class="step-number">02</span>
+          <h3>Organizá tu tablero</h3>
+          <p>
+            Mové títulos entre <strong>Pendientes</strong>,
+            <strong>Viendo ahora</strong> (llevando la cuenta exacta de
+            temporada y episodio) y <strong>Completadas</strong>.
+          </p>
+        </article>
+
+        <article class="intro-step">
+          <span class="step-number">03</span>
+          <h3>Seguí tu avance</h3>
+          <p>
+            Consultá tus métricas en la sección de estadísticas y mantené tu
+            catálogo sincronizado con tu cuenta desde cualquier dispositivo.
+          </p>
+        </article>
+      </div>
+
+      <div class="intro-actions">
+        @if (!isLoggedIn) {
+          <button
+            type="button"
+            class="btn-intro-primary"
+            (click)="openLoginModal()"
+          >
+            Iniciar Sesion / Crear Cuenta
+          </button>
+        }
+        <button type="button" class="btn-intro-ghost" (click)="dismissIntro()">
+          Empezar a explorar
+        </button>
+      </div>
+    </section>
+  }
+  @if (!showIntro) {
+    <button type="button" class="btn-show-intro" (click)="toggleIntro()">
+      ¿Cómo funciona CineTrack?
+    </button>
+  }
 
   <main class="main-container">
     <!-- ==================== VISTA 1: BUSCADOR + TABLERO ==================== -->
-    @if (activeTab === 'board' || !authService.isLoggedIn()) {
+    @if (activeTab === "board" || !authService.isLoggedIn()) {
       <app-search (itemAdded)="loadLibrary()"></app-search>
 
       @if (authService.isLoggedIn()) {
@@ -153,15 +169,22 @@
             <section class="kanban-col">
               <div class="col-header">
                 <h2>📌 Pendientes</h2>
-                <span class="col-count">{{ getItemsByStatus('pending').length }}</span>
+                <span class="col-count">{{
+                  getItemsByStatus("pending").length
+                }}</span>
               </div>
 
               <div class="cards-stack">
-                @for (item of getItemsByStatus('pending'); track item.id) {
+                @for (item of getItemsByStatus("pending"); track item.id) {
                   <article class="media-card">
                     <div class="poster-wrap" (click)="openDetailModal(item)">
                       <img
-                        [src]="item.media_item.poster_path ? 'https://image.tmdb.org/t/p/w300' + item.media_item.poster_path : 'https://via.placeholder.com/200x300?text=Sin+Poster'"
+                        [src]="
+                          item.media_item.poster_path
+                            ? 'https://image.tmdb.org/t/p/w300' +
+                              item.media_item.poster_path
+                            : 'https://via.placeholder.com/200x300?text=Sin+Poster'
+                        "
                         [alt]="item.media_item.title"
                       />
                     </div>
@@ -169,17 +192,36 @@
                     <div class="card-content">
                       <div>
                         <div class="card-top">
-                          <h3 class="card-title" (click)="openDetailModal(item)" [title]="item.media_item.title">
-                            @if (item.is_favorite) { ❤️ } {{ item.media_item.title }}
+                          <h3
+                            class="card-title"
+                            (click)="openDetailModal(item)"
+                            [title]="item.media_item.title"
+                          >
+                            @if (item.is_favorite) {
+                              ❤️
+                            }
+                            {{ item.media_item.title }}
                           </h3>
-                          <button type="button" class="icon-btn danger" title="Eliminar" (click)="deleteItem(item.id)">
+                          <button
+                            type="button"
+                            class="icon-btn danger"
+                            title="Eliminar"
+                            (click)="deleteItem(item.id)"
+                          >
                             ✕
                           </button>
                         </div>
 
                         <div class="card-meta">
-                          <span class="type-tag" [class.is-tv]="item.media_item.media_type === 'tv'">
-                            {{ item.media_item.media_type === 'movie' ? 'Película' : 'Serie' }}
+                          <span
+                            class="type-tag"
+                            [class.is-tv]="item.media_item.media_type === 'tv'"
+                          >
+                            {{
+                              item.media_item.media_type === "movie"
+                                ? "Película"
+                                : "Serie"
+                            }}
                           </span>
 
                           <select
@@ -187,10 +229,12 @@
                             [ngClass]="{
                               'prio-high': item.priority === 'high',
                               'prio-medium': item.priority === 'medium',
-                              'prio-low': item.priority === 'low'
+                              'prio-low': item.priority === 'low',
                             }"
                             [value]="item.priority"
-                            (change)="changePriority(item, $any($event.target).value)"
+                            (change)="
+                              changePriority(item, $any($event.target).value)
+                            "
                           >
                             <option value="high">Alta</option>
                             <option value="medium">Media</option>
@@ -200,10 +244,19 @@
                       </div>
 
                       <div class="card-actions">
-                        <button type="button" class="btn btn-primary btn-sm flex-1" (click)="changeStatus(item, 'watching')">
+                        <button
+                          type="button"
+                          class="btn btn-primary btn-sm flex-1"
+                          (click)="changeStatus(item, 'watching')"
+                        >
                           ▶ Empezar
                         </button>
-                        <button type="button" class="btn btn-success btn-sm" title="Marcar como vista" (click)="changeStatus(item, 'finished')">
+                        <button
+                          type="button"
+                          class="btn btn-success btn-sm"
+                          title="Marcar como vista"
+                          (click)="changeStatus(item, 'finished')"
+                        >
                           ✓
                         </button>
                       </div>
@@ -219,15 +272,22 @@
             <section class="kanban-col col-watching">
               <div class="col-header">
                 <h2 class="text-amber">🍿 Viendo ahora</h2>
-                <span class="col-count badge-amber">{{ getItemsByStatus('watching').length }}</span>
+                <span class="col-count badge-amber">{{
+                  getItemsByStatus("watching").length
+                }}</span>
               </div>
 
               <div class="cards-stack">
-                @for (item of getItemsByStatus('watching'); track item.id) {
+                @for (item of getItemsByStatus("watching"); track item.id) {
                   <article class="media-card">
                     <div class="poster-wrap" (click)="openDetailModal(item)">
                       <img
-                        [src]="item.media_item.poster_path ? 'https://image.tmdb.org/t/p/w300' + item.media_item.poster_path : 'https://via.placeholder.com/200x300?text=Sin+Poster'"
+                        [src]="
+                          item.media_item.poster_path
+                            ? 'https://image.tmdb.org/t/p/w300' +
+                              item.media_item.poster_path
+                            : 'https://via.placeholder.com/200x300?text=Sin+Poster'
+                        "
                         [alt]="item.media_item.title"
                       />
                     </div>
@@ -235,26 +295,66 @@
                     <div class="card-content">
                       <div>
                         <div class="card-top">
-                          <h3 class="card-title" (click)="openDetailModal(item)" [title]="item.media_item.title">
-                            @if (item.is_favorite) { ❤️ } {{ item.media_item.title }}
+                          <h3
+                            class="card-title"
+                            (click)="openDetailModal(item)"
+                            [title]="item.media_item.title"
+                          >
+                            @if (item.is_favorite) {
+                              ❤️
+                            }
+                            {{ item.media_item.title }}
                           </h3>
                         </div>
 
-                        @if (item.media_item.media_type === 'tv') {
+                        @if (item.media_item.media_type === "tv") {
                           <div class="tracker-box">
                             <div class="tracker-row">
-                              <span class="tracker-label">Temp {{ item.current_season || 1 }}</span>
+                              <span class="tracker-label"
+                                >Temp {{ item.current_season || 1 }}</span
+                              >
                               <div class="stepper">
-                                <button type="button" (click)="updateProgress(item, 'current_season', -1)">-</button>
-                                <button type="button" (click)="updateProgress(item, 'current_season', 1)">+</button>
+                                <button
+                                  type="button"
+                                  (click)="
+                                    updateProgress(item, 'current_season', -1)
+                                  "
+                                >
+                                  -
+                                </button>
+                                <button
+                                  type="button"
+                                  (click)="
+                                    updateProgress(item, 'current_season', 1)
+                                  "
+                                >
+                                  +
+                                </button>
                               </div>
                             </div>
 
                             <div class="tracker-row">
-                              <span class="tracker-label strong">Ep {{ item.current_episode || 1 }}</span>
+                              <span class="tracker-label strong"
+                                >Ep {{ item.current_episode || 1 }}</span
+                              >
                               <div class="stepper">
-                                <button type="button" (click)="updateProgress(item, 'current_episode', -1)">-</button>
-                                <button type="button" class="accent" (click)="updateProgress(item, 'current_episode', 1)">+1</button>
+                                <button
+                                  type="button"
+                                  (click)="
+                                    updateProgress(item, 'current_episode', -1)
+                                  "
+                                >
+                                  -
+                                </button>
+                                <button
+                                  type="button"
+                                  class="accent"
+                                  (click)="
+                                    updateProgress(item, 'current_episode', 1)
+                                  "
+                                >
+                                  +1
+                                </button>
                               </div>
                             </div>
                           </div>
@@ -264,13 +364,27 @@
                       </div>
 
                       <div class="card-actions">
-                        <button type="button" class="btn btn-ghost btn-sm" title="Volver a pendientes" (click)="changeStatus(item, 'pending')">
+                        <button
+                          type="button"
+                          class="btn btn-ghost btn-sm"
+                          title="Volver a pendientes"
+                          (click)="changeStatus(item, 'pending')"
+                        >
                           ↩
                         </button>
-                        <button type="button" class="btn btn-success btn-sm flex-1" (click)="changeStatus(item, 'finished')">
+                        <button
+                          type="button"
+                          class="btn btn-success btn-sm flex-1"
+                          (click)="changeStatus(item, 'finished')"
+                        >
                           ✓ Terminada
                         </button>
-                        <button type="button" class="btn btn-danger-ghost btn-sm" title="Eliminar" (click)="deleteItem(item.id)">
+                        <button
+                          type="button"
+                          class="btn btn-danger-ghost btn-sm"
+                          title="Eliminar"
+                          (click)="deleteItem(item.id)"
+                        >
                           🗑
                         </button>
                       </div>
@@ -286,15 +400,22 @@
             <section class="kanban-col col-completed">
               <div class="col-header">
                 <h2 class="text-green">✅ Completadas</h2>
-                <span class="col-count badge-green">{{ getItemsByStatus('finished').length }}</span>
+                <span class="col-count badge-green">{{
+                  getItemsByStatus("finished").length
+                }}</span>
               </div>
 
               <div class="cards-stack">
-                @for (item of getItemsByStatus('finished'); track item.id) {
+                @for (item of getItemsByStatus("finished"); track item.id) {
                   <article class="media-card">
                     <div class="poster-wrap" (click)="openDetailModal(item)">
                       <img
-                        [src]="item.media_item.poster_path ? 'https://image.tmdb.org/t/p/w300' + item.media_item.poster_path : 'https://via.placeholder.com/200x300?text=Sin+Poster'"
+                        [src]="
+                          item.media_item.poster_path
+                            ? 'https://image.tmdb.org/t/p/w300' +
+                              item.media_item.poster_path
+                            : 'https://via.placeholder.com/200x300?text=Sin+Poster'
+                        "
                         [alt]="item.media_item.title"
                       />
                     </div>
@@ -302,20 +423,41 @@
                     <div class="card-content">
                       <div>
                         <div class="card-top">
-                          <h3 class="card-title" (click)="openDetailModal(item)" [title]="item.media_item.title">
-                            @if (item.is_favorite) { ❤️ } {{ item.media_item.title }}
+                          <h3
+                            class="card-title"
+                            (click)="openDetailModal(item)"
+                            [title]="item.media_item.title"
+                          >
+                            @if (item.is_favorite) {
+                              ❤️
+                            }
+                            {{ item.media_item.title }}
                           </h3>
-                          <button type="button" class="icon-btn danger" title="Eliminar" (click)="deleteItem(item.id)">
+                          <button
+                            type="button"
+                            class="icon-btn danger"
+                            title="Eliminar"
+                            (click)="deleteItem(item.id)"
+                          >
                             ✕
                           </button>
                         </div>
 
                         <div class="card-meta">
-                          <span class="type-tag" [class.is-tv]="item.media_item.media_type === 'tv'">
-                            {{ item.media_item.media_type === 'movie' ? 'Película' : 'Serie' }}
+                          <span
+                            class="type-tag"
+                            [class.is-tv]="item.media_item.media_type === 'tv'"
+                          >
+                            {{
+                              item.media_item.media_type === "movie"
+                                ? "Película"
+                                : "Serie"
+                            }}
                           </span>
                           @if (item.personal_rating) {
-                            <span class="user-score">⭐ {{ item.personal_rating }}/10</span>
+                            <span class="user-score"
+                              >⭐ {{ item.personal_rating }}/10</span
+                            >
                           }
                         </div>
 
@@ -325,10 +467,23 @@
                       </div>
 
                       <div class="card-actions">
-                        <button type="button" class="btn btn-ghost btn-sm flex-1" (click)="openDetailModal(item)">
-                          {{ item.personal_rating || item.review ? 'Editar reseña' : '⭐ Calificar' }}
+                        <button
+                          type="button"
+                          class="btn btn-ghost btn-sm flex-1"
+                          (click)="openDetailModal(item)"
+                        >
+                          {{
+                            item.personal_rating || item.review
+                              ? "Editar reseña"
+                              : "⭐ Calificar"
+                          }}
                         </button>
-                        <button type="button" class="btn btn-ghost btn-sm" title="Volver a viendo" (click)="changeStatus(item, 'watching')">
+                        <button
+                          type="button"
+                          class="btn btn-ghost btn-sm"
+                          title="Volver a viendo"
+                          (click)="changeStatus(item, 'watching')"
+                        >
                           ↩
                         </button>
                       </div>
@@ -345,8 +500,16 @@
         <!-- ESTADO INVITADO -->
         <div class="guest-banner">
           <h3>📋 Tu tablero personal te espera</h3>
-          <p>Buscá cualquier película o serie arriba para explorar el catálogo. Iniciá sesión para guardarlas en tu lista, llevar control de episodios y ver tus estadísticas.</p>
-          <button type="button" class="btn btn-primary" (click)="openLoginModal()">
+          <p>
+            Buscá cualquier película o serie arriba para explorar el catálogo.
+            Iniciá sesión para guardarlas en tu lista, llevar control de
+            episodios y ver tus estadísticas.
+          </p>
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="openLoginModal()"
+          >
             Iniciar sesión o crear cuenta
           </button>
         </div>
@@ -354,14 +517,18 @@
     }
 
     <!-- ==================== VISTA 2: ESTADÍSTICAS ==================== -->
-    @if (authService.isLoggedIn() && activeTab === 'stats') {
+    @if (authService.isLoggedIn() && activeTab === "stats") {
       <div class="stats-view">
         <div class="stats-header">
           <div>
             <h2>📊 Resumen de tu Actividad</h2>
             <p>Métricas en tiempo real basadas en tu biblioteca</p>
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" (click)="activeTab = 'board'">
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm"
+            (click)="activeTab = 'board'"
+          >
             ← Volver al tablero
           </button>
         </div>
@@ -370,7 +537,10 @@
           <div class="kpi-card">
             <span class="kpi-label">Total en biblioteca</span>
             <strong class="kpi-value">{{ totalItems }}</strong>
-            <span class="kpi-sub">{{ getItemsByStatus('pending').length }} pendientes · {{ getItemsByStatus('watching').length }} en curso</span>
+            <span class="kpi-sub"
+              >{{ getItemsByStatus("pending").length }} pendientes ·
+              {{ getItemsByStatus("watching").length }} en curso</span
+            >
           </div>
 
           <div class="kpi-card accent-green">
@@ -381,14 +551,20 @@
 
           <div class="kpi-card accent-blue">
             <span class="kpi-label">Series y Episodios</span>
-            <strong class="kpi-value">{{ completedSeries }} <small>series</small></strong>
-            <span class="kpi-sub">{{ totalEpisodesWatched }} episodios registrados</span>
+            <strong class="kpi-value"
+              >{{ completedSeries }} <small>series</small></strong
+            >
+            <span class="kpi-sub"
+              >{{ totalEpisodesWatched }} episodios registrados</span
+            >
           </div>
 
           <div class="kpi-card accent-amber">
             <span class="kpi-label">Promedio personal</span>
             <strong class="kpi-value">⭐ {{ averageRating }}</strong>
-            <span class="kpi-sub">{{ favoriteItems.length }} marcadas como favoritas</span>
+            <span class="kpi-sub"
+              >{{ favoriteItems.length }} marcadas como favoritas</span
+            >
           </div>
         </div>
 
@@ -410,12 +586,21 @@
                 <div class="rank-left">
                   <span class="rank-num">#{{ i + 1 }}</span>
                   <img
-                    [src]="item.media_item.poster_path ? 'https://image.tmdb.org/t/p/w200' + item.media_item.poster_path : 'https://via.placeholder.com/80x120'"
+                    [src]="
+                      item.media_item.poster_path
+                        ? 'https://image.tmdb.org/t/p/w200' +
+                          item.media_item.poster_path
+                        : 'https://via.placeholder.com/80x120'
+                    "
                     [alt]="item.media_item.title"
                   />
                   <div>
                     <strong>{{ item.media_item.title }}</strong>
-                    <span>{{ item.media_item.media_type === 'movie' ? 'Película' : 'Serie' }}</span>
+                    <span>{{
+                      item.media_item.media_type === "movie"
+                        ? "Película"
+                        : "Serie"
+                    }}</span>
                   </div>
                 </div>
                 <span class="score-pill">⭐ {{ item.personal_rating }}/10</span>
@@ -431,18 +616,35 @@
               <div class="rank-row" (click)="openDetailModal(item)">
                 <div class="rank-left">
                   <img
-                    [src]="item.media_item.poster_path ? 'https://image.tmdb.org/t/p/w200' + item.media_item.poster_path : 'https://via.placeholder.com/80x120'"
+                    [src]="
+                      item.media_item.poster_path
+                        ? 'https://image.tmdb.org/t/p/w200' +
+                          item.media_item.poster_path
+                        : 'https://via.placeholder.com/80x120'
+                    "
                     [alt]="item.media_item.title"
                   />
                   <div>
                     <strong>{{ item.media_item.title }}</strong>
-                    <span>{{ item.media_item.media_type === 'movie' ? 'Película' : 'Serie' }}</span>
+                    <span>{{
+                      item.media_item.media_type === "movie"
+                        ? "Película"
+                        : "Serie"
+                    }}</span>
                   </div>
                 </div>
-                <span class="status-pill">{{ item.status === 'finished' ? 'Vista' : item.status === 'watching' ? 'Viendo' : 'Pendiente' }}</span>
+                <span class="status-pill">{{
+                  item.status === "finished"
+                    ? "Vista"
+                    : item.status === "watching"
+                      ? "Viendo"
+                      : "Pendiente"
+                }}</span>
               </div>
             } @empty {
-              <p class="empty-msg">Abrí un título y tocá "Favorita" para destacarlo acá.</p>
+              <p class="empty-msg">
+                Abrí un título y tocá "Favorita" para destacarlo acá.
+              </p>
             }
           </div>
         </div>
@@ -458,19 +660,30 @@
           <div>
             <h3>{{ selectedItem.media_item.title }}</h3>
             @if (detailData?.release_date) {
-              <span class="modal-date">Estreno: {{ detailData.release_date }}</span>
+              <span class="modal-date"
+                >Estreno: {{ detailData.release_date }}</span
+              >
             }
           </div>
-          <button type="button" class="icon-btn" (click)="closeModal()">✕</button>
+          <button type="button" class="icon-btn" (click)="closeModal()">
+            ✕
+          </button>
         </div>
 
         <div class="modal-body">
           @if (loadingDetail) {
-            <div class="loading-box">Consultando TMDb y plataformas en Argentina...</div>
+            <div class="loading-box">
+              Consultando TMDb y plataformas en Argentina...
+            </div>
           } @else {
             <div class="modal-hero">
               <img
-                [src]="selectedItem.media_item.poster_path ? 'https://image.tmdb.org/t/p/w300' + selectedItem.media_item.poster_path : 'https://via.placeholder.com/200x300'"
+                [src]="
+                  selectedItem.media_item.poster_path
+                    ? 'https://image.tmdb.org/t/p/w300' +
+                      selectedItem.media_item.poster_path
+                    : 'https://via.placeholder.com/200x300'
+                "
                 [alt]="selectedItem.media_item.title"
                 class="modal-poster"
               />
@@ -484,21 +697,60 @@
                   </div>
                 }
 
-                <p class="synopsis">{{ detailData?.overview || 'Sin sinopsis disponible en español.' }}</p>
+                <p class="synopsis">
+                  {{
+                    detailData?.overview ||
+                      "Sin sinopsis disponible en español."
+                  }}
+                </p>
 
                 <div class="providers-box">
                   <h4>🇦🇷 Dónde ver en Argentina</h4>
+
                   @if (detailData?.watch_providers?.flatrate?.length) {
                     <div class="providers-list">
-                      @for (p of detailData.watch_providers.flatrate; track p.provider_name) {
+                      @for (
+                        p of detailData.watch_providers.flatrate;
+                        track p.provider_name
+                      ) {
                         <div class="provider-chip">
-                          <img [src]="'https://image.tmdb.org/t/p/w92' + p.logo_path" [alt]="p.provider_name" />
+                          @if (p.logo_path) {
+                            <img
+                              [src]="
+                                'https://image.tmdb.org/t/p/w92' + p.logo_path
+                              "
+                              [alt]="p.provider_name"
+                            />
+                          }
+                          <span>{{ p.provider_name }}</span>
+                        </div>
+                      }
+                    </div>
+                  } @else if (detailData?.watch_providers?.rent?.length) {
+                    <p class="no-providers">Disponible para alquiler en AR:</p>
+                    <div class="providers-list">
+                      @for (
+                        p of detailData.watch_providers.rent;
+                        track p.provider_name
+                      ) {
+                        <div class="provider-chip">
+                          @if (p.logo_path) {
+                            <img
+                              [src]="
+                                'https://image.tmdb.org/t/p/w92' + p.logo_path
+                              "
+                              [alt]="p.provider_name"
+                            />
+                          }
                           <span>{{ p.provider_name }}</span>
                         </div>
                       }
                     </div>
                   } @else {
-                    <p class="no-providers">No disponible en suscripción plana actualmente en AR.</p>
+                    <p class="no-providers">
+                      No hay plataformas cargadas en TMDb para Argentina en este
+                      título.
+                    </p>
                   }
                 </div>
               </div>
@@ -509,7 +761,13 @@
               <div class="review-controls">
                 <div class="field">
                   <label>Puntaje (1 a 10)</label>
-                  <input type="number" min="1" max="10" [(ngModel)]="editRating" placeholder="Ej: 9" />
+                  <input
+                    type="number"
+                    min="1"
+                    max="10"
+                    [(ngModel)]="editRating"
+                    placeholder="Ej: 9"
+                  />
                 </div>
 
                 <button
@@ -518,22 +776,37 @@
                   [class.is-fav]="editFavorite"
                   (click)="editFavorite = !editFavorite"
                 >
-                  {{ editFavorite ? '❤️ En tus favoritas' : '🤍 Marcar como favorita' }}
+                  {{
+                    editFavorite
+                      ? "❤️ En tus favoritas"
+                      : "🤍 Marcar como favorita"
+                  }}
                 </button>
               </div>
 
               <div class="field">
                 <label>Reseña o notas</label>
-                <textarea rows="3" [(ngModel)]="editNotes" placeholder="¿Qué te pareció?"></textarea>
+                <textarea
+                  rows="3"
+                  [(ngModel)]="editNotes"
+                  placeholder="¿Qué te pareció?"
+                ></textarea>
               </div>
             </div>
           }
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-ghost" (click)="closeModal()">Cancelar</button>
-          <button type="button" class="btn btn-primary" (click)="saveReview()" [disabled]="savingReview">
-            {{ savingReview ? 'Guardando...' : 'Guardar cambios' }}
+          <button type="button" class="btn btn-ghost" (click)="closeModal()">
+            Cancelar
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="saveReview()"
+            [disabled]="savingReview"
+          >
+            {{ savingReview ? "Guardando..." : "Guardar cambios" }}
           </button>
         </div>
       </div>
@@ -542,10 +815,22 @@
 
   <!-- ==================== MODAL DE INICIO DE SESIÓN ==================== -->
   @if (showLoginModal) {
-    <div class="modal-backdrop login-modal-backdrop" (click)="closeLoginModal()">
+    <div
+      class="modal-backdrop login-modal-backdrop"
+      (click)="closeLoginModal()"
+    >
       <div class="login-modal-box" (click)="$event.stopPropagation()">
-        <button type="button" class="icon-btn login-close-btn" (click)="closeLoginModal()">✕</button>
-        <app-login [isModal]="true" (loginSuccess)="onLoginSuccess()"></app-login>
+        <button
+          type="button"
+          class="icon-btn login-close-btn"
+          (click)="closeLoginModal()"
+        >
+          ✕
+        </button>
+        <app-login
+          [isModal]="true"
+          (loginSuccess)="onLoginSuccess()"
+        ></app-login>
       </div>
     </div>
   }
