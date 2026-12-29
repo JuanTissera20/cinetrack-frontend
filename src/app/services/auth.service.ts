@@ -11,11 +11,14 @@ export class AuthService {
   private apiUrl = environment.apiUrl;
 
   showLoginModal = signal(false);
+  private loggedIn = signal(!!localStorage.getItem('access_token'));
+  currentUsername = signal<string | null>(localStorage.getItem('username'));
+
   openLoginModal(): void {
     this.showLoginModal.set(true);
   }
 
-  closeLoginModal():void {
+  closeLoginModal(): void {
     this.showLoginModal.set(false);
   }
 
@@ -25,6 +28,9 @@ export class AuthService {
         tap(response => {
           localStorage.setItem('access_token', response.access);
           localStorage.setItem('refresh_token', response.refresh);
+          localStorage.setItem('username', credentials.username);
+          this.currentUsername.set(credentials.username);
+          this.loggedIn.set(true);
         })
       );
   }
@@ -35,16 +41,22 @@ export class AuthService {
         tap(response => {
           localStorage.setItem('access_token', response.access);
           localStorage.setItem('refresh_token', response.refresh);
+          localStorage.setItem('username', userData.username);
+          this.currentUsername.set(userData.username);
+          this.loggedIn.set(true);
         })
       );
   }
 
-  logout() {
+  logout(): void {
     localStorage.removeItem('access_token');
     localStorage.removeItem('refresh_token');
+    localStorage.removeItem('username');
+    this.currentUsername.set(null);
+    this.loggedIn.set(false);
   }
 
   isLoggedIn(): boolean {
-    return !!localStorage.getItem('access_token');
+    return this.loggedIn();
   }
 }

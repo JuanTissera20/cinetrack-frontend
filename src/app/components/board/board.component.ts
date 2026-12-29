@@ -81,6 +81,62 @@ export class BoardComponent implements OnInit {
     });
   }
 
+  mostrarLoginModal = false;
+loginError = '';
+isSubmitting = false;
+
+loginData = {
+  username: '',
+  password: ''
+};
+
+get username(): string {
+  return this.authService.currentUsername() ?? '';
+}
+
+abrirModalLogin(): void {
+  this.loginError = '';
+  this.mostrarLoginModal = true;
+}
+
+cerrarModalLogin(): void {
+  this.loginError = '';
+  this.mostrarLoginModal = false;
+}
+
+iniciarSesion(): void {
+  if (!this.loginData.username.trim() || !this.loginData.password) {
+    this.loginError = 'Completá tu usuario y contraseña.';
+    return;
+  }
+
+  this.isSubmitting = true;
+  this.loginError = '';
+
+  this.authService.login({
+    username: this.loginData.username.trim(),
+    password: this.loginData.password
+  }).subscribe({
+    next: () => {
+      this.isSubmitting = false;
+      this.loginData = { username: '', password: '' };
+      this.mostrarLoginModal = false;
+      this.loadLibrary();
+    },
+    error: (err) => {
+      this.isSubmitting = false;
+      this.loginError = err.status === 401
+        ? 'Usuario o contraseña incorrectos.'
+        : 'No se pudo iniciar sesión. Intentá de nuevo.';
+    }
+  });
+}
+
+cerrarSesion(): void {
+  this.authService.logout();
+  // Si querés limpiar el tablero al salir, vaciá acá tu array de biblioteca
+}
+
   // Filtrado por columna y tipo (Película / Serie / Todos)
   getItemsByStatus(status: string): any[] {
     return this.library.filter(item => {
