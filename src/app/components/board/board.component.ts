@@ -45,6 +45,11 @@ export class BoardComponent implements OnInit {
     }
   }
 
+  goHome():void{
+    this.activeTab = 'board';
+    window.scrollTo({top:0, behavior: 'smooth'});
+  }
+
   openLogin(): void{
     this.authService.openLoginModal();
   }
