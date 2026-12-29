@@ -32,12 +32,32 @@ export class BoardComponent implements OnInit {
   editNotes = '';
   editRating: number | null = null;
   editFavorite = false;
+  showIntro = true;
 
   ngOnInit(): void {
     // Si tiene sesión iniciada, cargamos su biblioteca.
     // Si es invitado, no hace nada y solo se muestra <app-search> en el HTML.
+    
+    this.showIntro = localStorage.getItem('cinetrack_hide_intro') !== 'true';
+    
     if (this.authService.isLoggedIn()) {
       this.loadLibrary();
+    }
+  }
+
+  get isLoggedIn(): boolean {
+    return this.authService.isLoggedIn();
+  }
+
+  dismissIntro(): void {
+    this.showIntro = false;
+    localStorage.setItem('cinetrack_hide_intro', 'true');
+  }
+
+  toggleIntro(): void {
+    this.showIntro = !this.showIntro;
+    if (this.showIntro) {
+      localStorage.removeItem('cinetrack_hide_intro');
     }
   }
 

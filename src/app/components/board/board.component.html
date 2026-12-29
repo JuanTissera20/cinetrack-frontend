@@ -73,6 +73,64 @@
     </div>
   </header>
 
+  @if (showIntro) {
+  <section class="intro-banner" aria-label="Acerca de CineTrack">
+    <button
+      type="button"
+      class="intro-close"
+      (click)="dismissIntro()"
+      aria-label="Ocultar introducción">
+      ✕
+    </button>
+
+    <div class="intro-header">
+      <span class="intro-badge">Tu tracker personal de cine y series</span>
+      <h1>Descubrí, organizá y seguí todo lo que mirás con CineTrack</h1>
+      <p>
+        Explorá los estrenos y tendencias de la semana sin registrarte. Cuando quieras
+        guardar tu propia lista, iniciá sesión y administrá tus títulos desde un solo lugar.
+      </p>
+    </div>
+
+    <div class="intro-steps">
+      <article class="intro-step">
+        <span class="step-number">01</span>
+        <h3>Explorá y filtrá</h3>
+        <p>
+          Revisá las tendencias semanales o buscá cualquier película o serie. En el detalle
+          vas a ver sinopsis, puntuación y en qué plataformas está disponible en Argentina.
+        </p>
+      </article>
+
+      <article class="intro-step">
+        <span class="step-number">02</span>
+        <h3>Organizá tu tablero</h3>
+        <p>
+          Mové títulos entre <strong>Pendientes</strong>, <strong>Viendo ahora</strong>
+          (llevando la cuenta exacta de temporada y episodio) y <strong>Completadas</strong>.
+        </p>
+      </article>
+
+      <article class="intro-step">
+        <span class="step-number">03</span>
+        <h3>Seguí tu avance</h3>
+        <p>
+          Consultá tus métricas en la sección de estadísticas y mantené tu catálogo
+          sincronizado con tu cuenta desde cualquier dispositivo.
+        </p>
+      </article>
+    </div>
+
+    <div class="intro-actions">
+      <!-- Si tenés método openLoginModal() usalo acá; si no, mantené routerLink="/login" -->
+      <a routerLink="/login" class="btn-intro-primary">Iniciar sesión / Crear cuenta</a>
+      <button type="button" class="btn-intro-ghost" (click)="dismissIntro()">
+        Empezar a explorar
+      </button>
+    </div>
+  </section>
+}
+
   <main class="main-container">
     <!-- ==================== VISTA 1: BUSCADOR + TABLERO ==================== -->
     @if (activeTab === 'board' || !authService.isLoggedIn()) {
