@@ -50,6 +50,31 @@ export class BoardComponent implements OnInit {
       this.loadLibrary();
     }
   }
+  private readonly EXIT_ANIMATION_MS = 280;
+  private readonly DELETE_ANIMATION_MS = 320;
+  private readonly STATUS_ORDER: Record<string, number> = {
+    pending: 0,
+    watching: 1,
+    finished: 2,
+  };
+
+  exitingItems = new Map<number, 'right' | 'left'>();
+  enteringItems = new Map<number, 'right' | 'left'>();
+  deletingItems = new Set<number>();
+
+  getCardAnimationClass(id: number): Record<string, boolean> {
+    const exitDir = this.exitingItems.get(id);
+    const enterDir = this.enteringItems.get(id);
+
+    return {
+      'card-exit-right': exitDir === 'right',
+      'card-exit-left': exitDir === 'left',
+      'card-enter': !!enterDir,
+      'enter-from-left': enterDir === 'right',
+      'enter-from-right': enterDir === 'left',
+      'card-deleting': this.deletingItems.has(id),
+    };
+  }
 
   goHome(): void {
     this.activeTab = 'board';
@@ -164,11 +189,43 @@ export class BoardComponent implements OnInit {
 
   // Cambiar estado (pending -> watching -> finished)
   changeStatus(item: any, newStatus: string): void {
+    if (
+      item.status === newStatus ||
+      this.exitingItems.has(item.id) ||
+      this.deletingItems.has(item.id)
+    ) {
+      return;
+    }
+
+    const fromOrder = this.STATUS_ORDER[item.status] ?? 0;
+    const toOrder = this.STATUS_ORDER[newStatus] ?? 0;
+    const direction: 'right' | 'left' = toOrder >= fromOrder ? 'right' : 'left';
+
+    // Inicia la animación de salida en paralelo con el request a Django
+    this.exitingItems.set(item.id, direction);
+    const startTime = Date.now();
+
     this.mediaService
       .updateLibraryItem(item.id, { status: newStatus })
       .subscribe({
         next: (updated) => {
-          item.status = updated.status;
+          const elapsed = Date.now() - startTime;
+          const remaining = Math.max(0, this.EXIT_ANIMATION_MS - elapsed);
+
+          setTimeout(() => {
+            this.exitingItems.delete(item.id);
+            item.status = updated.status;
+            this.enteringItems.set(item.id, direction);
+
+            // Limpia la clase al terminar la entrada para no interferir con hover
+            setTimeout(() => {
+              this.enteringItems.delete(item.id);
+            }, 450);
+          }, remaining);
+        },
+        error: () => {
+          // Si falla la API, cancelamos la salida y la tarjeta vuelve a mostrarse
+          this.exitingItems.delete(item.id);
         },
       });
   }
@@ -204,16 +261,34 @@ export class BoardComponent implements OnInit {
 
   // Eliminar del backlog
   deleteItem(id: number): void {
+    if (this.deletingItems.has(id) || this.exitingItems.has(id)) {
+      return;
+    }
+
     if (!confirm('¿Seguro que querés eliminar este título de tu lista?')) {
       return;
     }
 
+    this.deletingItems.add(id);
+    const startTime = Date.now();
+
     this.mediaService.removeFromLibrary(id).subscribe({
       next: () => {
-        this.library = this.library.filter((item) => item.id !== id);
-        if (this.selectedItem?.id === id) {
-          this.closeModal();
-        }
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, this.DELETE_ANIMATION_MS - elapsed);
+
+        setTimeout(() => {
+          this.library = this.library.filter((item) => item.id !== id);
+          this.deletingItems.delete(id);
+
+          if (this.selectedItem?.id === id) {
+            this.closeModal();
+          }
+        }, remaining);
+      },
+      error: () => {
+        // Si falla la API, cancelamos el borrado y la tarjeta reaparece
+        this.deletingItems.delete(id);
       },
     });
   }

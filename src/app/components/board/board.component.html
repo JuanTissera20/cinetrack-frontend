@@ -176,7 +176,7 @@
 
               <div class="cards-stack">
                 @for (item of getItemsByStatus("pending"); track item.id) {
-                  <article class="media-card">
+                  <article class="media-card" [ngClass]="getCardAnimationClass(item.id)">
                     <div class="poster-wrap" (click)="openDetailModal(item)">
                       <img
                         [src]="
@@ -279,7 +279,7 @@
 
               <div class="cards-stack">
                 @for (item of getItemsByStatus("watching"); track item.id) {
-                  <article class="media-card">
+                  <article class="media-card" [ngClass]="getCardAnimationClass(item.id)">
                     <div class="poster-wrap" (click)="openDetailModal(item)">
                       <img
                         [src]="
@@ -407,7 +407,7 @@
 
               <div class="cards-stack">
                 @for (item of getItemsByStatus("finished"); track item.id) {
-                  <article class="media-card">
+                  <article class="media-card" [ngClass]="getCardAnimationClass(item.id)">
                     <div class="poster-wrap" (click)="openDetailModal(item)">
                       <img
                         [src]="
